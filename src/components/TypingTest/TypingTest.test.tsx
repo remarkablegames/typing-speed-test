@@ -117,7 +117,7 @@ describe('TypingTest', () => {
     });
 
     expect(heading).toBeVisible();
-    expect(heading).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Try again' })).toHaveFocus();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Restart' }),

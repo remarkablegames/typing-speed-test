@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useId } from 'react';
 import type { TypingStats } from 'src/types/typing';
 
 export interface TestResultsProps {
@@ -15,15 +15,8 @@ export function TestResults({
   onRestart,
 }: TestResultsProps) {
   const headingId = useId();
-  const [heading, setHeading] = useState<HTMLHeadingElement | null>(null);
   const wpm = Math.round(stats.wpm);
   const seconds = Math.round(stats.elapsedMs / 1000);
-
-  useEffect(() => {
-    if (heading !== null) {
-      heading.focus();
-    }
-  }, [heading]);
 
   return (
     <section
@@ -37,7 +30,6 @@ export function TestResults({
           </p>
           <h2
             id={headingId}
-            ref={setHeading}
             tabIndex={-1}
             className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 outline-none sm:text-4xl dark:text-white"
           >
@@ -122,6 +114,7 @@ export function TestResults({
 
       <button
         type="button"
+        autoFocus
         onClick={onRestart}
         className="mt-8 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-indigo-600/20 transition-colors hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:bg-indigo-700 sm:w-auto dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-400"
       >
