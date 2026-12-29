@@ -20,9 +20,6 @@ describe('App component', () => {
       screen.getByText('Find your rhythm. See how fast your fingers can fly.'),
     ).toBeVisible();
     expect(screen.getByRole('region', { name: 'Typing test' })).toBeVisible();
-    expect(
-      screen.getByText(/personal bests stay in this browser/i),
-    ).toBeVisible();
   });
 
   it('starts idle with the input focused and no saved best', () => {

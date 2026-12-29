@@ -45,10 +45,6 @@ export function App() {
         </header>
 
         <TypingTest />
-
-        <footer className="mt-8 text-center text-sm text-slate-500 dark:text-slate-500">
-          15, 30, and 60 second tests. Personal bests stay in this browser.
-        </footer>
       </div>
     </main>
   );
