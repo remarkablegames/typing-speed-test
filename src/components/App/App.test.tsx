@@ -1,32 +1,42 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 
 import { App } from '.';
 
 describe('App component', () => {
-  it('renders without crashing', () => {
-    render(<App />);
-
-    const heading = screen.getByRole('heading', { level: 1 });
-    expect(heading).toBeVisible();
-
-    const button = screen.getByRole('button', { name: /count is 0/i });
-    expect(button).toBeVisible();
-
-    const images = screen.getAllByRole('img');
-    expect(images).toHaveLength(3);
+  beforeEach(() => {
+    window.localStorage.clear();
   });
 
-  it('button click increments count', async () => {
-    const user = userEvent.setup();
+  it('renders the game shell and header', () => {
     render(<App />);
 
-    const button = screen.getByRole('button', { name: /count is 0/i });
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Typing Speed Test',
+      }),
+    ).toBeVisible();
+    expect(
+      screen.getByText('Find your rhythm. See how fast your fingers can fly.'),
+    ).toBeVisible();
+    expect(screen.getByRole('region', { name: 'Typing test' })).toBeVisible();
+    expect(
+      screen.getByText(/personal bests stay in this browser/i),
+    ).toBeVisible();
+  });
 
-    await user.click(button);
-    expect(button).toHaveTextContent('count is 1');
+  it('starts idle with the input focused and no saved best', () => {
+    render(<App />);
 
-    await user.click(button);
-    expect(button).toHaveTextContent('count is 2');
+    expect(screen.getByRole('radio', { name: '30 seconds' })).toBeChecked();
+    expect(
+      screen.getByRole('textbox', { name: 'Type the words' }),
+    ).toHaveFocus();
+    expect(screen.getByText('Best')).toBeVisible();
+    expect(screen.getByText('—')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Restart' })).toBeVisible();
+    expect(
+      screen.getByRole('region', { name: 'Live statistics' }),
+    ).toHaveTextContent(/Time left30sWPM0Accuracy100%/);
   });
 });

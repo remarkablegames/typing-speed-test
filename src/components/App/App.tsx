@@ -1,47 +1,55 @@
-import { useState } from 'react';
+import { TypingTest } from 'src/components/TypingTest';
 
-import { brands } from './brands';
+function KeyboardIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-6"
+    >
+      <rect x="2.5" y="6" width="19" height="12" rx="2.5" />
+      <path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10" />
+    </svg>
+  );
+}
 
 export function App() {
-  const [count, setCount] = useState(0);
-
   return (
-    <main className="max-w-(--breakpoint-xl) p-8 text-center dark:bg-slate-900 dark:text-slate-100">
-      <div className="flex justify-center">
-        {brands.map(({ alt, href, src }) => (
-          <a key={href} href={href} rel="nofollow noopener" target="_blank">
-            <img
-              src={src}
-              className="m-4 h-24 hover:drop-shadow-2xl"
-              alt={alt}
-            />
-          </a>
-        ))}
+    <main className="relative min-h-screen overflow-hidden bg-stone-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-950 dark:bg-slate-950 dark:text-slate-100 dark:selection:bg-indigo-500/30">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-32 left-1/2 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-indigo-200/40 blur-3xl dark:bg-indigo-500/10" />
+        <div className="absolute right-0 bottom-0 h-72 w-72 translate-x-1/4 translate-y-1/4 rounded-full bg-amber-100/70 blur-3xl dark:bg-sky-500/5" />
       </div>
 
-      <h1 className="my-10 text-5xl font-bold">Vite + React + Tailwind</h1>
+      <div className="relative mx-auto flex min-h-screen w-full max-w-3xl flex-col justify-center px-4 py-8 sm:px-6 sm:py-12">
+        <header className="mb-8 flex items-center gap-4">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/20 dark:bg-indigo-500">
+            <KeyboardIcon />
+          </div>
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+              Typing Speed Test
+            </h1>
+            <p className="mt-0.5 text-sm text-slate-600 sm:text-base dark:text-slate-400">
+              Find your rhythm. See how fast your fingers can fly.
+            </p>
+          </div>
+        </header>
 
-      <div className="p-8">
-        <button
-          className="cursor-pointer rounded-md border border-slate-300 bg-slate-50 px-4 py-2 text-center text-sm font-medium text-slate-800 shadow-xs transition-all hover:border-slate-800 focus:border-slate-800 focus:bg-slate-50 active:border-slate-800 active:bg-slate-50 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500 dark:focus:border-slate-500 dark:focus:bg-slate-800 dark:active:border-slate-500 dark:active:bg-slate-800"
-          onClick={() => {
-            setCount((count) => count + 1);
-          }}
-          type="button"
-        >
-          count is {count}
-        </button>
+        <TypingTest />
 
-        <p className="my-4 text-slate-600 dark:text-slate-400">
-          Edit{' '}
-          <code className="font-[monospace]">src/components/App/App.tsx</code>{' '}
-          and save to test HMR
-        </p>
+        <footer className="mt-8 text-center text-sm text-slate-500 dark:text-slate-500">
+          15, 30, and 60 second tests. Personal bests stay in this browser.
+        </footer>
       </div>
-
-      <p className="text-slate-400 dark:text-slate-500">
-        Click on the Vite, React, and Tailwind logos to learn more
-      </p>
     </main>
   );
 }
