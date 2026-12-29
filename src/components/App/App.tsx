@@ -39,7 +39,7 @@ export function App() {
               Typing Speed Test
             </h1>
             <p className="mt-0.5 text-sm text-slate-600 sm:text-base dark:text-slate-400">
-              Find your rhythm. See how fast your fingers can fly.
+              Find your rhythm. See how fast you can type.
             </p>
           </div>
         </header>

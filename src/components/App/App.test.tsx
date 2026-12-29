@@ -17,7 +17,7 @@ describe('App component', () => {
       }),
     ).toBeVisible();
     expect(
-      screen.getByText('Find your rhythm. See how fast your fingers can fly.'),
+      screen.getByText('Find your rhythm. See how fast you can type.'),
     ).toBeVisible();
     expect(screen.getByRole('region', { name: 'Typing test' })).toBeVisible();
   });
