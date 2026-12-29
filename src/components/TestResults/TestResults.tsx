@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { TypingStats } from 'src/types/typing';
 import { beep, focus } from 'websfx';
 
@@ -16,8 +16,15 @@ export function TestResults({
   onRestart,
 }: TestResultsProps) {
   const headingId = useId();
+  const [heading, setHeading] = useState<HTMLHeadingElement | null>(null);
   const wpm = Math.round(stats.wpm);
   const seconds = Math.round(stats.elapsedMs / 1000);
+
+  useEffect(() => {
+    if (heading !== null) {
+      heading.focus();
+    }
+  }, [heading]);
 
   return (
     <section
@@ -31,6 +38,7 @@ export function TestResults({
           </p>
           <h2
             id={headingId}
+            ref={setHeading}
             tabIndex={-1}
             className="mt-2 text-3xl font-semibold tracking-tight text-slate-950 outline-none sm:text-4xl dark:text-white"
           >
@@ -115,7 +123,6 @@ export function TestResults({
 
       <button
         type="button"
-        autoFocus
         onMouseEnter={() => {
           focus();
         }}

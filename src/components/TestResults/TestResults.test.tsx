@@ -43,7 +43,7 @@ describe('TestResults', () => {
     });
 
     expect(heading).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Try again' })).toHaveFocus();
+    expect(heading).toHaveFocus();
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(getValueFor('Words per minute')).toHaveTextContent('83');
     expect(getValueFor('Accuracy')).toHaveTextContent('97%');
