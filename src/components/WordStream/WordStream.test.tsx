@@ -157,6 +157,71 @@ describe('WordStream', () => {
     ).toBeVisible();
   });
 
+  it('moves the caret after each typed letter', () => {
+    const { container, rerender } = render(
+      <WordStream
+        state={createRunningState({
+          words: ['cat', 'dog'],
+          currentInput: 'c',
+        })}
+        inputRef={createRef<HTMLInputElement>()}
+        onInputChange={vi.fn()}
+        onKeyDown={vi.fn()}
+      />,
+    );
+
+    const getCaret = () =>
+      container.querySelector<HTMLElement>(
+        'span[aria-hidden="true"].pointer-events-none',
+      );
+
+    const partialCharacters = getCharacterElements(container);
+
+    expect(partialCharacters[1]).toHaveClass('relative');
+    expect(partialCharacters[1]).toContainElement(getCaret());
+    expect(partialCharacters[0]).not.toHaveClass('relative');
+    expect(partialCharacters[2]).not.toHaveClass('relative');
+
+    rerender(
+      <WordStream
+        state={createRunningState({
+          words: ['cat', 'dog'],
+          currentInput: 'ca',
+        })}
+        inputRef={createRef<HTMLInputElement>()}
+        onInputChange={vi.fn()}
+        onKeyDown={vi.fn()}
+      />,
+    );
+
+    const nextCharacters = getCharacterElements(container);
+
+    expect(nextCharacters[2]).toHaveClass('relative');
+    expect(nextCharacters[2]).toContainElement(getCaret());
+    expect(nextCharacters[1]).not.toHaveClass('relative');
+
+    rerender(
+      <WordStream
+        state={createRunningState({
+          words: ['cat', 'dog'],
+          currentInput: 'cat',
+        })}
+        inputRef={createRef<HTMLInputElement>()}
+        onInputChange={vi.fn()}
+        onKeyDown={vi.fn()}
+      />,
+    );
+
+    const completeCharacters = getCharacterElements(container);
+
+    expect(
+      completeCharacters.every(
+        (character) => !character.classList.contains('relative'),
+      ),
+    ).toBe(true);
+    expect(getCaret()).toHaveClass('left-full');
+  });
+
   it('shows the click-to-focus overlay when idle and blurs', async () => {
     const user = userEvent.setup();
     const inputRef = createRef<HTMLInputElement>();

@@ -167,17 +167,22 @@ export function WordStream({
                   {characters.map((character, characterIndex) => {
                     const showCaret =
                       isActive && characterIndex === typed.length;
+                    const characterClassName = getCharacterClassName(
+                      character.state,
+                      character.extra,
+                      isCommitted,
+                    );
 
                     return (
                       <span
                         key={character.key}
                         data-state={character.state}
                         data-extra={character.extra ? 'true' : undefined}
-                        className={`${getCharacterClassName(
-                          character.state,
-                          character.extra,
-                          isCommitted,
-                        )}${showCaret ? 'relative' : ''}`}
+                        className={
+                          showCaret
+                            ? `${characterClassName} relative`
+                            : characterClassName
+                        }
                       >
                         {showCaret && <Caret />}
                         {character.char}
