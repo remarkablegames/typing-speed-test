@@ -1,11 +1,11 @@
-import { Fragment, useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type {
   CharacterState,
   IdleTypingState,
   RunningTypingState,
 } from 'src/types/typing';
 import { getWordCharacters } from 'src/utils/typing';
-import { getCenteredScrollTop, getWordWindow } from 'src/utils/wordStream';
+import { getCenteredScrollTop } from 'src/utils/wordStream';
 
 export interface WordStreamProps {
   state: IdleTypingState | RunningTypingState;
@@ -36,13 +36,23 @@ function getCharacterClassName(
   return 'text-slate-950 dark:text-slate-50';
 }
 
-function Caret() {
+function Caret({ atEnd = false }: { atEnd?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className="-mx-px inline-block h-[1.05em] w-[3px] translate-y-[0.12em] rounded-full bg-indigo-500 motion-safe:animate-pulse dark:bg-indigo-400"
+      className={`pointer-events-none absolute top-1/2 h-[1.05em] w-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-indigo-500 motion-safe:animate-pulse dark:bg-indigo-400 ${
+        atEnd ? 'left-full' : 'left-0'
+      }`}
     />
   );
+}
+
+function getWordEntries(words: readonly string[]) {
+  return words.map((word, index) => ({
+    key: `word-${String(index)}`,
+    index,
+    word,
+  }));
 }
 
 export function WordStream({
@@ -60,7 +70,6 @@ export function WordStream({
 
   const activeIndex = state.committedWords.length;
   const activeWord = state.words[activeIndex] ?? '';
-  const wordWindow = getWordWindow(state.words, activeIndex);
   const isIdle = state.status === 'idle';
 
   useEffect(() => {
@@ -139,8 +148,7 @@ export function WordStream({
           className="relative h-[8.25rem] overflow-hidden motion-safe:scroll-smooth sm:h-[9.75rem]"
         >
           <div className="flex flex-wrap content-start gap-x-[0.55em] font-mono font-medium tracking-tight">
-            {wordWindow.words.map((word, offset) => {
-              const index = wordWindow.startIndex + offset;
+            {getWordEntries(state.words).map(({ key, index, word }) => {
               const isCommitted = index < activeIndex;
               const isActive = index === activeIndex;
               const typed = isCommitted
@@ -152,27 +160,33 @@ export function WordStream({
 
               return (
                 <span
-                  key={index}
+                  key={key}
                   ref={isActive ? setActiveWordElement : undefined}
-                  className="inline-flex items-baseline text-2xl leading-[2.75rem] whitespace-nowrap sm:text-3xl sm:leading-[3.25rem]"
+                  className="relative inline-flex items-baseline text-2xl leading-[2.75rem] whitespace-nowrap sm:text-3xl sm:leading-[3.25rem]"
                 >
-                  {characters.map((character, characterIndex) => (
-                    <Fragment key={character.key}>
-                      {isActive && characterIndex === typed.length && <Caret />}
+                  {characters.map((character, characterIndex) => {
+                    const showCaret =
+                      isActive && characterIndex === typed.length;
+
+                    return (
                       <span
+                        key={character.key}
                         data-state={character.state}
                         data-extra={character.extra ? 'true' : undefined}
-                        className={getCharacterClassName(
+                        className={`${getCharacterClassName(
                           character.state,
                           character.extra,
                           isCommitted,
-                        )}
+                        )}${showCaret ? 'relative' : ''}`}
                       >
+                        {showCaret && <Caret />}
                         {character.char}
                       </span>
-                    </Fragment>
-                  ))}
-                  {isActive && typed.length === characters.length && <Caret />}
+                    );
+                  })}
+                  {isActive && typed.length === characters.length && (
+                    <Caret atEnd />
+                  )}
                 </span>
               );
             })}
@@ -181,11 +195,18 @@ export function WordStream({
 
         <p
           aria-hidden="true"
-          className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400"
+          className="mt-5 grid border-t border-slate-100 pt-4 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400"
         >
-          {isIdle
-            ? 'Start typing to begin. The timer starts with your first letter.'
-            : 'Space moves to the next word. Backspace fixes mistakes.'}
+          <span
+            className={`col-start-1 row-start-1 ${isIdle ? '' : 'invisible'}`}
+          >
+            Start typing to begin. The timer starts with your first letter.
+          </span>
+          {!isIdle && (
+            <span className="col-start-1 row-start-1">
+              Space moves to the next word. Backspace fixes mistakes.
+            </span>
+          )}
         </p>
       </label>
 

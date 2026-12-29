@@ -320,6 +320,22 @@ describe('WordStream', () => {
     expect(screen.getByText('Current word: dog')).toBeVisible();
   });
 
+  it('keeps earlier words mounted as the test progresses', () => {
+    const words = Array.from({ length: 30 }, () => 'the');
+    const committedWords = Array.from({ length: 25 }, () => 'the');
+    const { container } = render(
+      <WordStream
+        state={createRunningState({ words, committedWords })}
+        inputRef={createRef<HTMLInputElement>()}
+        onInputChange={vi.fn()}
+        onKeyDown={vi.fn()}
+      />,
+    );
+
+    expect(getCharacterElements(container)).toHaveLength(90);
+    expect(screen.getByText('Current word: the')).toBeVisible();
+  });
+
   it('handles an empty word list safely', () => {
     render(
       <WordStream

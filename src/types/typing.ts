@@ -51,11 +51,6 @@ export interface WordDisplayCharacter {
   extra: boolean;
 }
 
-export interface WordWindow {
-  startIndex: number;
-  words: string[];
-}
-
 export type BestScores = Partial<Record<TestDuration, number>>;
 
 export interface BestScoreResult {

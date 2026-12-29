@@ -4,11 +4,8 @@ import {
   ensureWordBuffer,
   generateWords,
   getCenteredScrollTop,
-  getWordWindow,
   INITIAL_WORD_COUNT,
   MIN_BUFFER_WORDS,
-  WORDS_AFTER_ACTIVE,
-  WORDS_BEFORE_ACTIVE,
 } from 'src/utils/wordStream';
 
 describe('word stream utilities', () => {
@@ -79,39 +76,6 @@ describe('word stream utilities', () => {
 
       expect(result[0]).toBe(WORDS[0]);
       expect(result[1]).toBe(WORDS[1]);
-    });
-  });
-
-  describe('getWordWindow', () => {
-    const words = Array.from(
-      { length: 100 },
-      (_, index) => `word${String(index)}`,
-    );
-
-    it('starts at the first word near the beginning', () => {
-      const window = getWordWindow(words, 10);
-
-      expect(window.startIndex).toBe(0);
-      expect(window.words).toEqual(words.slice(0, 50));
-    });
-
-    it('keeps a bounded window around a later active word', () => {
-      const window = getWordWindow(words, 50);
-
-      expect(window.startIndex).toBe(50 - WORDS_BEFORE_ACTIVE);
-      expect(window.words).toHaveLength(
-        WORDS_BEFORE_ACTIVE + WORDS_AFTER_ACTIVE,
-      );
-      expect(window.words[0]).toBe(words[50 - WORDS_BEFORE_ACTIVE]);
-      expect(window.words.at(-1)).toBe(words[50 + WORDS_AFTER_ACTIVE - 1]);
-    });
-
-    it('stops at the end of the available words', () => {
-      const window = getWordWindow(words, 90);
-
-      expect(window.startIndex).toBe(70);
-      expect(window.words).toHaveLength(30);
-      expect(window.words.at(-1)).toBe(words.at(-1));
     });
   });
 
