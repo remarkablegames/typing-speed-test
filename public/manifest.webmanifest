@@ -1,7 +1,7 @@
 {
   "name": "Typing Speed Test",
   "short_name": "Typing Speed Test",
-  "description": "Typing Speed Test",
+  "description": "⌨️ How fast can you type?",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

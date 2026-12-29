@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/typing-speed-test/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/typing-speed-test/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/typing-speed-test/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/typing-speed-test)
 
-⚡ Typing Speed Test
+⌨️ How fast can you type?
 
 Play in your browser:
 
