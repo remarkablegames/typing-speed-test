@@ -21,7 +21,7 @@ export function DurationSelector({
       <legend className="sr-only">Test duration</legend>
       <div className="inline-flex rounded-full border border-slate-200/80 bg-slate-200/60 p-1 dark:border-slate-700/80 dark:bg-slate-800/80">
         {DURATIONS.map((option) => (
-          <label key={option} className="cursor-pointer">
+          <label key={option} className="cursor-pointer select-none">
             <input
               type="radio"
               name="test-duration"
