@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
+  <img src="public/logo.svg" width="100" alt="Typing Speed Test">
 </p>
 
 # Typing Speed Test
 
-[![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
-[![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template)
+[![build](https://github.com/remarkablegames/typing-speed-test/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/typing-speed-test/actions/workflows/build.yml)
+[![test](https://github.com/remarkablegames/typing-speed-test/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/typing-speed-test/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/remarkablegames/typing-speed-test/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/typing-speed-test)
 
-⚡ Vite React Tailwind Template
+⚡ Typing Speed Test
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/vite-react-tailwind-template/)
+- [remarkablegames](https://remarkablegames.org/typing-speed-test/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/vite-react-tailwind-template.git
-cd vite-react-tailwind-template
+git clone https://github.com/remarkablegames/typing-speed-test.git
+cd typing-speed-test
 ```
 
 Install the dependencies:
