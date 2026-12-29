@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { DurationSelector } from 'src/components/DurationSelector';
 import { StatsBar } from 'src/components/StatsBar';
 import { TestResults } from 'src/components/TestResults';
@@ -10,6 +10,7 @@ import {
   bestScoresStore,
 } from 'src/services/bestScoresStore';
 import type { FinishedRun } from 'src/types/typing';
+import { beep, focus, success } from 'websfx';
 
 export interface TypingTestProps {
   random?: () => number;
@@ -41,6 +42,12 @@ export function TypingTest({
       : null;
   const { bestScores, isNewBest } = useBestScores(finishedRun, store);
   const bestScore = bestScores[state.duration];
+
+  useEffect(() => {
+    if (state.status === 'finished') {
+      success();
+    }
+  }, [state.status]);
 
   return (
     <section aria-label="Typing test">
@@ -75,7 +82,13 @@ export function TypingTest({
           {!isFinished && (
             <button
               type="button"
-              onClick={reset}
+              onMouseEnter={() => {
+                focus();
+              }}
+              onClick={() => {
+                beep();
+                reset();
+              }}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/70 px-3.5 py-1.5 text-sm font-medium text-slate-700 shadow-sm backdrop-blur transition-colors hover:border-slate-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:border-slate-700 dark:hover:bg-slate-900 dark:focus-visible:outline-indigo-400 dark:active:bg-slate-800"
             >
               <svg

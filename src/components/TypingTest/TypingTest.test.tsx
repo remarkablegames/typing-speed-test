@@ -1,8 +1,11 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { createBestScoresStore } from 'src/services/bestScoresStore';
 import type { BestScores } from 'src/types/typing';
+import { beep, focus, success } from 'websfx';
 
 import { TypingTest } from '.';
+
+vi.mock('websfx');
 
 function setup(options: { initialScores?: BestScores } = {}) {
   const saveScores = vi.fn();
@@ -69,6 +72,7 @@ describe('TypingTest', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+    vi.clearAllMocks();
   });
 
   it('starts idle, locks duration selection, and shows live stats', () => {
@@ -118,6 +122,7 @@ describe('TypingTest', () => {
 
     expect(heading).toBeVisible();
     expect(screen.getByRole('button', { name: 'Try again' })).toHaveFocus();
+    expect(success).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
     expect(
       screen.queryByRole('button', { name: 'Restart' }),
@@ -302,6 +307,7 @@ describe('TypingTest', () => {
 
     typeText(getTextbox(), 'abx');
     fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+    expect(beep).toHaveBeenCalledTimes(1);
 
     const restartedInput = getTextbox();
     const stats = screen.getByRole('region', {
@@ -317,5 +323,12 @@ describe('TypingTest', () => {
         'Start typing to begin. The timer starts with your first letter.',
       ),
     ).toBeVisible();
+  });
+
+  it('plays a hover sound when hovering the Restart button', () => {
+    setup();
+
+    fireEvent.mouseEnter(screen.getByRole('button', { name: 'Restart' }));
+    expect(focus).toHaveBeenCalledTimes(1);
   });
 });

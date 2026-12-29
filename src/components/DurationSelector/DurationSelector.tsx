@@ -1,5 +1,6 @@
 import type { TestDuration } from 'src/types/typing';
 import { DURATIONS } from 'src/utils/typing';
+import { select } from 'websfx';
 
 export interface DurationSelectorProps {
   duration: TestDuration;
@@ -27,6 +28,7 @@ export function DurationSelector({
               value={option}
               checked={option === duration}
               onChange={() => {
+                select();
                 onChange(option);
               }}
               aria-label={`${String(option)} seconds`}
