@@ -1,0 +1,87 @@
+{
+  "achievements": [
+    {
+      "identifier": "first_try",
+      "display_name": "First Try",
+      "description": "Set your first best time."
+    },
+    {
+      "identifier": "no_mistakes",
+      "display_name": "No Mistakes",
+      "description": "Finish a test without correcting any mistakes."
+    },
+    {
+      "identifier": "accuracy_95",
+      "display_name": "Accuracy Ace",
+      "description": "Reach 95% accuracy or higher.",
+      "stat_requirement": {
+        "stat": "ACCURACY",
+        "threshold": 95
+      }
+    },
+    {
+      "identifier": "accuracy_100",
+      "display_name": "Perfect Run",
+      "description": "Get 100% accuracy on a test.",
+      "stat_requirement": {
+        "stat": "ACCURACY",
+        "threshold": 100
+      }
+    },
+    {
+      "identifier": "wpm_25",
+      "display_name": "Beginner Typist",
+      "description": "Hit 25 WPM.",
+      "stat_requirement": {
+        "stat": "WPM",
+        "threshold": 25
+      }
+    },
+    {
+      "identifier": "wpm_50",
+      "display_name": "Average Typist",
+      "description": "Hit 50 WPM.",
+      "stat_requirement": {
+        "stat": "WPM",
+        "threshold": 50
+      }
+    },
+    {
+      "identifier": "wpm_75",
+      "display_name": "Skilled Typist",
+      "description": "Hit 75 WPM.",
+      "stat_requirement": {
+        "stat": "WPM",
+        "threshold": 75
+      }
+    },
+    {
+      "identifier": "wpm_100",
+      "display_name": "Fast Typist",
+      "description": "Hit 100 WPM.",
+      "stat_requirement": {
+        "stat": "WPM",
+        "threshold": 100
+      }
+    },
+    {
+      "identifier": "wpm_115",
+      "display_name": "Lightning Typist",
+      "description": "Hit 125 WPM.",
+      "stat_requirement": {
+        "stat": "WPM",
+        "threshold": 115
+      }
+    }
+  ],
+  "stats": [
+    {
+      "identifier": "WPM",
+      "display_name": "WPM"
+    },
+    {
+      "identifier": "ACCURACY",
+      "display_name": "Accuracy"
+    }
+  ]
+}

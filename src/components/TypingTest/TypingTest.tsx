@@ -5,6 +5,7 @@ import { TestResults } from 'src/components/TestResults';
 import { WordStream } from 'src/components/WordStream';
 import { useBestScores } from 'src/hooks/useBestScores';
 import { useTypingTest } from 'src/hooks/useTypingTest';
+import { useWavedash } from 'src/hooks/useWavedash';
 import {
   type BestScoresStore,
   bestScoresStore,
@@ -42,6 +43,8 @@ export function TypingTest({
       : null;
   const { bestScores, isNewBest } = useBestScores(finishedRun, store);
   const bestScore = bestScores[state.duration];
+
+  useWavedash({ finishedRun, stats, isNewBest });
 
   useEffect(() => {
     if (state.status === 'finished') {
