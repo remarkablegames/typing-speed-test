@@ -20,6 +20,17 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/linux.zip)
 
+## Features
+
+- 15/30/60-second rounds
+- Live WPM, accuracy, and countdown
+- 3-line, auto-scrolling word display
+- <kbd>Space</kbd> to commit
+- <kbd>Backspace</kbd> to fix or restore previous words
+- WPM uses correct characters (including implied spaces); accuracy uses letter keystrokes
+- Personal bests for each round length
+- Accessible and responsive UI with light/dark mode
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
