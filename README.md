@@ -41,6 +41,10 @@ Or download for desktop:
 - Best scores for each round length are saved in your browser.
 - Accessible and responsive UI with light/dark mode.
 
+## Credits
+
+- Sounds from [websfx](https://github.com/remarkablemark/websfx)
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
