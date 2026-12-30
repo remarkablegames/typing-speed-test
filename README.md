@@ -20,16 +20,24 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/typing-speed-test/releases/latest/download/linux.zip)
 
+## How to Play
+
+1. Choose a 15, 30, or 60-second round.
+2. Start typing the words shown. The timer starts when you type your first letter.
+3. Press <kbd>Space</kbd> to move to the next word.
+4. Press <kbd>Backspace</kbd> to fix mistakes.
+5. Keep typing until time runs out, then review your WPM, accuracy, and personal best.
+
 ## Features
 
-- 15/30/60-second rounds
-- Live WPM, accuracy, and countdown
-- 3-line, auto-scrolling word display
-- <kbd>Space</kbd> to commit
-- <kbd>Backspace</kbd> to fix or restore previous words
-- WPM uses correct characters (including implied spaces); accuracy uses letter keystrokes
-- Personal bests for each round length
-- Accessible and responsive UI with light/dark mode
+- 15/30/60-second rounds.
+- Live WPM, accuracy, and countdown.
+- 3-line, auto-scrolling word display.
+- <kbd>Space</kbd> to commit.
+- <kbd>Backspace</kbd> to fix or restore previous words.
+- WPM uses correct characters (including implied spaces); accuracy uses letter keystrokes.
+- Best scores for each round length are saved in your browser.
+- Accessible and responsive UI with light/dark mode.
 
 ## Prerequisites
 
