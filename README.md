@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/typing-speed-test/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/typing-speed-test/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/typing-speed-test/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/typing-speed-test)
 
-⌨️ Find your rhythm. See how fast you can type.
+⌨️ Find your rhythm. Test your typing speed in 15, 30, or 60 seconds and track your WPM, accuracy, and personal bests.
 
 Play in your browser:
 

@@ -1,7 +1,7 @@
 {
   "name": "Typing Speed Test",
   "short_name": "Typing Speed Test",
-  "description": "⌨️ Find your rhythm. See how fast you can type.",
+  "description": "⌨️ Find your rhythm. Test your typing speed in 15, 30, or 60 seconds and track your WPM, accuracy, and personal bests.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
