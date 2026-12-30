@@ -12,6 +12,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/typing-speed-test)
+- [itch.io](https://remarkablegames.itch.io/typing-speed-test)
 - [remarkablegames](https://remarkablegames.org/typing-speed-test/)
 
 Or download for desktop:
